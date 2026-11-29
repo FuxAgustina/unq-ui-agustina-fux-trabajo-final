@@ -1,4 +1,4 @@
-function Home({ onStart }) {
+function Home({ onStart, onLeaderboard }) {
   return (
     <main className="home">
       <h1>Palabras encadenadas</h1>
@@ -11,6 +11,11 @@ function Home({ onStart }) {
       <button type="button" onClick={onStart}>
         Jugar
       </button>
+
+      <button type="button" onClick={onLeaderboard}>
+        Ver ranking
+      </button>
+      
     </main>
   );
 }

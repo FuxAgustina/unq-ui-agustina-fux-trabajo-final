@@ -4,7 +4,7 @@ import useTimer from "../hooks/useTimer.js";
 import useWordChain from "../hooks/useWordChain.js";
 import { wordExists } from "../services/wordService.js";
 
-function Game({ onBack }) {
+function Game({ onBack, onSaveScore }) {
   const [word, setWord] = useState("");
   const [message, setMessage] = useState("");
   const [checking, setChecking] = useState(false);
@@ -74,6 +74,7 @@ function Game({ onBack }) {
       <GameOver
         score={score}
         wordsCount={words.length}
+        onSave={(name) => onSaveScore(name, score, words.length)}
         onRestart={handleRestart}
         onBack={onBack}
       />
