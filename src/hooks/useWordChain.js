@@ -50,6 +50,7 @@ function useWordChain() {
   return {
     words,
     score,
+    validateWord,
     addWord,
     clearWords,
   };

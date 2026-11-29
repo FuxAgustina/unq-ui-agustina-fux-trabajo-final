@@ -1,30 +1,48 @@
 import { useState } from "react";
 import useWordChain from "../hooks/useWordChain.js";
+import { wordExists } from "../services/wordService.js";
 
 function Game({ onBack }) {
   const [word, setWord] = useState("");
   const [message, setMessage] = useState("");
+  const [checking, setChecking] = useState(false);
+  const { words, score, validateWord, addWord } = useWordChain();
 
-  const { words, score, addWord } = useWordChain();
-
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const newWord = word.trim().toLowerCase();
 
-    if (!newWord) {
+    if (!newWord || checking) {
       return;
     }
 
-    const result = addWord(newWord);
+    const localError = validateWord(newWord);
 
-    if (!result.success) {
-      setMessage(result.error);
+    if (localError) {
+      setMessage(localError);
       return;
     }
 
-    setWord("");
+    setChecking(true);
     setMessage("");
+
+    try {
+      const exists = await wordExists(newWord);
+
+      if (!exists) {
+        setMessage("La palabra no existe en el diccionario.");
+        return;
+      }
+
+      addWord(newWord);
+      setWord("");
+      setMessage("");
+    } catch {
+      setMessage("No se pudo validar la palabra. Intentá nuevamente.");
+    } finally {
+      setChecking(false);
+    }
   }
 
   return (
@@ -48,9 +66,12 @@ function Game({ onBack }) {
           value={word}
           onChange={(event) => setWord(event.target.value)}
           autoComplete="off"
+          disabled={checking}
         />
 
-        <button type="submit">Agregar</button>
+        <button type="submit" disabled={checking}>
+            {checking ? "Validando..." : "Agregar"}
+        </button>
       </form>
 
       {message && <p role="alert">{message}</p>}
