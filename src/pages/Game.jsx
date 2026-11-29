@@ -1,4 +1,6 @@
 import { useState } from "react";
+import GameOver from "../components/GameOver.jsx";
+import useTimer from "../hooks/useTimer.js";
 import useWordChain from "../hooks/useWordChain.js";
 import { wordExists } from "../services/wordService.js";
 
@@ -6,14 +8,35 @@ function Game({ onBack }) {
   const [word, setWord] = useState("");
   const [message, setMessage] = useState("");
   const [checking, setChecking] = useState(false);
-  const { words, score, validateWord, addWord } = useWordChain();
+
+  const {
+    words,
+    score,
+    validateWord,
+    addWord,
+    clearWords,
+  } = useWordChain();
+
+  const {
+    timeLeft,
+    gameOver,
+    resetTimer,
+    resetGame,
+  } = useTimer();
+
+  function handleRestart() {
+    clearWords();
+    resetGame();
+    setWord("");
+    setMessage("");
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
 
     const newWord = word.trim().toLowerCase();
 
-    if (!newWord || checking) {
+    if (!newWord || checking || gameOver) {
       return;
     }
 
@@ -36,6 +59,7 @@ function Game({ onBack }) {
       }
 
       addWord(newWord);
+      resetTimer();
       setWord("");
       setMessage("");
     } catch {
@@ -43,6 +67,17 @@ function Game({ onBack }) {
     } finally {
       setChecking(false);
     }
+  }
+
+  if (gameOver) {
+    return (
+      <GameOver
+        score={score}
+        wordsCount={words.length}
+        onRestart={handleRestart}
+        onBack={onBack}
+      />
+    );
   }
 
   return (
@@ -54,6 +89,8 @@ function Game({ onBack }) {
       <h1>Partida</h1>
 
       <p>Puntaje: {score}</p>
+
+      <p>Tiempo restante: {timeLeft} segundos</p>
 
       <p>Ingresá una palabra para comenzar la cadena.</p>
 
@@ -70,7 +107,7 @@ function Game({ onBack }) {
         />
 
         <button type="submit" disabled={checking}>
-            {checking ? "Validando..." : "Agregar"}
+          {checking ? "Validando..." : "Agregar"}
         </button>
       </form>
 
