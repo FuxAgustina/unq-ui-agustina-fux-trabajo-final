@@ -1,4 +1,4 @@
-function Home() {
+function Home({ onStart }) {
   return (
     <main className="home">
       <h1>Palabras encadenadas</h1>
@@ -8,7 +8,9 @@ function Home() {
         última letra de la palabra anterior.
       </p>
 
-      <button type="button">Jugar</button>
+      <button type="button" onClick={onStart}>
+        Jugar
+      </button>
     </main>
   );
 }
