@@ -3,7 +3,9 @@ import useWordChain from "../hooks/useWordChain.js";
 
 function Game({ onBack }) {
   const [word, setWord] = useState("");
-  const {words, score, addWord} = useWordChain();
+  const [message, setMessage] = useState("");
+
+  const { words, score, addWord } = useWordChain();
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -14,8 +16,15 @@ function Game({ onBack }) {
       return;
     }
 
-    addWord(newWord);
+    const result = addWord(newWord);
+
+    if (!result.success) {
+      setMessage(result.error);
+      return;
+    }
+
     setWord("");
+    setMessage("");
   }
 
   return (
@@ -43,6 +52,8 @@ function Game({ onBack }) {
 
         <button type="submit">Agregar</button>
       </form>
+
+      {message && <p role="alert">{message}</p>}
 
       <section>
         <h2>Tu cadena</h2>
