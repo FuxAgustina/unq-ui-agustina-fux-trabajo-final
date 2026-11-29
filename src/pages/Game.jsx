@@ -1,8 +1,9 @@
 import { useState } from "react";
+import useWordChain from "../hooks/useWordChain.js";
 
 function Game({ onBack }) {
   const [word, setWord] = useState("");
-  const [words, setWords] = useState([]);
+  const {words, score, addWord} = useWordChain();
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -13,7 +14,7 @@ function Game({ onBack }) {
       return;
     }
 
-    setWords((currentWords) => [...currentWords, newWord]);
+    addWord(newWord);
     setWord("");
   }
 
@@ -24,6 +25,8 @@ function Game({ onBack }) {
       </button>
 
       <h1>Partida</h1>
+
+      <p>Puntaje: {score}</p>
 
       <p>Ingresá una palabra para comenzar la cadena.</p>
 
