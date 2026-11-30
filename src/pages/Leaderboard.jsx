@@ -10,11 +10,13 @@ function Leaderboard({ entries, onBack }) {
       {entries.length === 0 ? (
         <p>Todavía no hay puntajes registrados.</p>
       ) : (
-        <ol>
-          {entries.map((entry) => (
-            <li key={entry.id}>
-              <span>{entry.name}</span>
-              <span>{entry.score} puntos</span>
+        <ol className="leaderboard__list">
+          {entries.map((entry, index) => (
+            <li className="leaderboard__item" key={entry.id}>
+              <span className="leaderboard__position">{index + 1}.</span>
+              <span className="leaderboard__name">{entry.name}</span>
+              <span className="leaderboard__words">{entry.wordsCount} palabras</span>
+              <strong className="leaderboard__score">{entry.score} puntos</strong>
             </li>
           ))}
         </ol>

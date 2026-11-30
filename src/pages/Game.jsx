@@ -3,6 +3,8 @@ import GameOver from "../components/GameOver.jsx";
 import useTimer from "../hooks/useTimer.js";
 import useWordChain from "../hooks/useWordChain.js";
 import { wordExists } from "../services/wordService.js";
+import TimerBar from "../components/TimerBar.jsx";
+import Chain from "../components/Chain.jsx";
 
 function Game({ onBack, onSaveScore }) {
   const [word, setWord] = useState("");
@@ -83,15 +85,17 @@ function Game({ onBack, onSaveScore }) {
 
   return (
     <main className="game">
-      <button type="button" onClick={onBack}>
-        Volver
-      </button>
-
       <h1>Partida</h1>
 
-      <p>Puntaje: {score}</p>
+      <p className="game__score">Puntaje: {score}</p>
 
-      <p>Tiempo restante: {timeLeft} segundos</p>
+      <TimerBar timeLeft={timeLeft} />
+
+      <p className="game__next-letter">
+        {words.length === 0
+          ? "Primera palabra: puede comenzar con cualquier letra."
+          : `La siguiente palabra debe comenzar con: ${words[words.length - 1].slice(-1).toUpperCase()}`}
+      </p>
 
       <p>Ingresá una palabra para comenzar la cadena.</p>
 
@@ -107,14 +111,20 @@ function Game({ onBack, onSaveScore }) {
           disabled={checking}
         />
 
-        <button type="submit" disabled={checking}>
-          {checking ? "Validando..." : "Agregar"}
-        </button>
+        <div className="game__form-actions">
+          <button type="submit" disabled={checking}>
+            {checking ? "Validando..." : "Agregar"}
+          </button>
+
+          <button type="button" onClick={onBack}>
+            Volver
+          </button>
+        </div>
       </form>
 
       {message && <p role="alert">{message}</p>}
 
-      <section>
+      <section className="game__chain-section">
         <h2>Tu cadena</h2>
 
         {words.length === 0 ? (
@@ -126,6 +136,9 @@ function Game({ onBack, onSaveScore }) {
             ))}
           </ol>
         )}
+        <div className="game__new-chain">
+          <Chain words={words} />
+        </div>
       </section>
     </main>
   );

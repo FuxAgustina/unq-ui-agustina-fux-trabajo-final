@@ -1,6 +1,11 @@
+import Trident from "../components/Trident.jsx";
+
 function Home({ onStart, onLeaderboard }) {
   return (
     <main className="home">
+      <div className="home__icon">
+        <Trident size={86} />
+      </div>
       <h1>Palabras encadenadas</h1>
 
       <p>
