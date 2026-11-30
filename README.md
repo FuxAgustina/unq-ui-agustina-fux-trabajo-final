@@ -56,18 +56,6 @@ La terminal va a mostrar una URL local, normalmente `http://localhost:5173`. Abr
 - Cada turno dura 15 segundos.
 - Las palabras inválidas no se agregan a la cadena ni reinician el contador.
 
-## Funcionalidades
-
-- Inicio de partidas.
-- Validación de palabras mediante la API de la cátedra.
-- Indicador de la letra con la que debe comenzar la siguiente palabra.
-- Puntaje acumulado y tiempo restante.
-- Visualización de la cadena de palabras con flechas.
-- Pantalla de fin de partida con puntaje y cantidad de palabras.
-- Ranking local con los mejores puntajes.
-- Diseño pixel art adaptable a pantallas pequeñas.
-- Pantalla para rutas inexistentes.
-
 ## Tecnologías utilizadas
 
 - JavaScript
