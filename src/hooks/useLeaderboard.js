@@ -10,7 +10,14 @@ function getSavedEntries() {
     return [];
   }
 
-  return JSON.parse(savedEntries);
+  try {
+    const entries = JSON.parse(savedEntries);
+
+    return Array.isArray(entries) ? entries : [];
+  } catch {
+    localStorage.removeItem(STORAGE_KEY);
+    return [];
+  }
 }
 
 function useLeaderboard() {

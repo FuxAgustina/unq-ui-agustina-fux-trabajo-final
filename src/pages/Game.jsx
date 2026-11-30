@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import GameOver from "../components/GameOver.jsx";
 import useTimer from "../hooks/useTimer.js";
 import useWordChain from "../hooks/useWordChain.js";
@@ -10,6 +10,7 @@ function Game({ onBack, onSaveScore }) {
   const [word, setWord] = useState("");
   const [message, setMessage] = useState("");
   const [checking, setChecking] = useState(false);
+  const gameOverRef = useRef(false);
 
   const {
     words,
@@ -25,6 +26,10 @@ function Game({ onBack, onSaveScore }) {
     resetTimer,
     resetGame,
   } = useTimer();
+
+  useEffect(() => {
+    gameOverRef.current = gameOver;
+  }, [gameOver]);
 
   function handleRestart() {
     clearWords();
@@ -54,6 +59,10 @@ function Game({ onBack, onSaveScore }) {
 
     try {
       const exists = await wordExists(newWord);
+
+      if (gameOverRef.current) {
+        return;
+      }
 
       if (!exists) {
         setMessage("La palabra no existe en el diccionario.");
@@ -97,8 +106,6 @@ function Game({ onBack, onSaveScore }) {
           : `La siguiente palabra debe comenzar con: ${words[words.length - 1].slice(-1).toUpperCase()}`}
       </p>
 
-      <p>Ingresá una palabra para comenzar la cadena.</p>
-
       <form onSubmit={handleSubmit}>
         <label htmlFor="word">Palabra</label>
 
@@ -127,15 +134,6 @@ function Game({ onBack, onSaveScore }) {
       <section className="game__chain-section">
         <h2>Tu cadena</h2>
 
-        {words.length === 0 ? (
-          <p>Todavía no ingresaste palabras.</p>
-        ) : (
-          <ol>
-            {words.map((currentWord, index) => (
-              <li key={`${currentWord}-${index}`}>{currentWord}</li>
-            ))}
-          </ol>
-        )}
         <div className="game__new-chain">
           <Chain words={words} />
         </div>

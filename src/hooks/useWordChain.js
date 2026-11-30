@@ -1,5 +1,13 @@
 import { useState } from "react";
 
+function normalize(word) {
+  return word
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFC");
+}
+
 function useWordChain() {
   const [words, setWords] = useState([]);
 
@@ -9,15 +17,17 @@ function useWordChain() {
   );
 
   function validateWord(word) {
-    if (words.includes(word)) {
+    const normalizedWord = normalize(word);
+
+    if (words.some((usedWord) => normalize(usedWord) === normalizedWord)) {
       return "La palabra ya fue utilizada.";
     }
 
     if (words.length > 0) {
       const lastWord = words[words.length - 1];
-      const lastLetter = lastWord[lastWord.length - 1];
+      const lastLetter = normalize(lastWord).slice(-1);
 
-      if (!word.startsWith(lastLetter)) {
+      if (!normalizedWord.startsWith(lastLetter)) {
         return `La palabra debe comenzar con la letra "${lastLetter}".`;
       }
     }

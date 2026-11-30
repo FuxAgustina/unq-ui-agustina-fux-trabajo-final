@@ -5,37 +5,30 @@ const TURN_SECONDS = 15;
 function useTimer() {
   const [timeLeft, setTimeLeft] = useState(TURN_SECONDS);
   const [started, setStarted] = useState(false);
-  const [gameOver, setGameOver] = useState(false);
+  const gameOver = started && timeLeft === 0;
 
   useEffect(() => {
-    if (!started || gameOver) {
+    if (!started || timeLeft === 0) {
       return undefined;
     }
 
     const intervalId = setInterval(() => {
       setTimeLeft((currentTime) => {
-        if (currentTime <= 1) {
-          setGameOver(true);
-          return 0;
-        }
-
-        return currentTime - 1;
+        return Math.max(currentTime - 1, 0);
       });
     }, 1000);
 
     return () => clearInterval(intervalId);
-  }, [started, gameOver]);
+  }, [started, timeLeft]);
 
   function resetTimer() {
     setTimeLeft(TURN_SECONDS);
     setStarted(true);
-    setGameOver(false);
   }
 
   function resetGame() {
     setTimeLeft(TURN_SECONDS);
     setStarted(false);
-    setGameOver(false);
   }
 
   return {

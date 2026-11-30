@@ -31,7 +31,7 @@ cd unq-ui-agustina-fux-trabajo-final
 npm install
 ```
 
-4. Crear un archivo `.env` en la raíz del proyecto con la URL de la API:
+4. Opcionalmente, crear un archivo `.env` en la raíz del proyecto para configurar la URL de la API:
 
 ```bash
 VITE_API_URL=https://word-api-hmlg.vercel.app
