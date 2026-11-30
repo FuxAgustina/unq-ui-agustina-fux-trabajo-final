@@ -39,15 +39,9 @@ function useLeaderboard() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedEntries));
   }
 
-  function clearEntries() {
-    setEntries([]);
-    localStorage.removeItem(STORAGE_KEY);
-  }
-
   return {
     entries,
     addEntry,
-    clearEntries,
   };
 }
 

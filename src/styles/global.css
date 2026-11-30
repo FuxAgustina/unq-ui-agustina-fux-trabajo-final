@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
 :root {
   font-family: Arial, sans-serif;
   color: #222;
@@ -211,7 +213,7 @@ button {
   background-color: var(--orange);
   color: var(--night);
   box-shadow: 4px 4px 0 var(--shadow);
-  font-family: inherit;
+  font-family: "Press Start 2P", "Courier New", monospace;
   font-weight: bold;
   text-transform: uppercase;
 }
@@ -300,6 +302,7 @@ body {
   color: var(--gold);
   text-shadow: 4px 4px 0 var(--shadow);
   text-transform: uppercase;
+  font-family: "Press Start 2P", "Courier New", monospace;
 }
 
 .home h1 {
@@ -495,6 +498,15 @@ body {
   margin-bottom: 16px;
 }
 
+.leaderboard h1 {
+  margin-bottom: 36px;
+}
+
+.leaderboard > button {
+  display: block;
+  margin: 0 auto 32px;
+}
+
 .game-over > p {
   color: var(--foam);
 }
@@ -537,7 +549,7 @@ body {
   flex-direction: column;
   gap: 10px;
   width: min(100%, 620px);
-  margin: 20px auto;
+  margin: 0 auto;
   padding: 12px;
   list-style: none;
   background-color: rgb(6 34 63 / 78%);
