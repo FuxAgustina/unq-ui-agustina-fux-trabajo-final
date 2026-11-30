@@ -408,6 +408,17 @@ body {
   min-height: 42px;
 }
 
+.game__form-actions button[type="submit"] {
+  width: 180px;
+  flex: 0 0 180px;
+  white-space: nowrap;
+}
+
+.game__form-actions button[type="button"] {
+  width: 120px;
+  flex: 0 0 120px;
+}
+
 .game > p:not(.game__score):not(.game__next-letter):not([role="alert"]) {
   display: none;
 }
@@ -594,8 +605,19 @@ body {
   }
 
   .game__form-actions {
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
     width: 100%;
+  }
+
+  .game__form-actions button[type="submit"],
+  .game__form-actions button[type="button"] {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+    padding: 8px 4px;
+    font-size: 0.68rem;
   }
 
   .game__new-chain .chain {
