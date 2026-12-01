@@ -34,7 +34,7 @@ npm install
 4. Opcionalmente, crear un archivo `.env` en la raíz del proyecto para configurar la URL de la API:
 
 ```bash
-VITE_API_URL=https://word-api-hmlg.vercel.app
+VITE_API_URL=https://word-api-pied.vercel.app
 ```
 
 ## Ejecución

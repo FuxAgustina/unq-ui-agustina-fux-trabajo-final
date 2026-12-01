@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL ?? "https://word-api-hmlg.vercel.app";
+const API_URL = import.meta.env.VITE_API_URL ?? "https://word-api-pied.vercel.app";
 
 export async function wordExists(word) {
   const response = await fetch(
