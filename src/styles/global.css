@@ -734,7 +734,6 @@ body {
   margin: 0;
 }
 
-/* Compacta la pantalla inicial cuando la altura disponible es reducida. */
 @media (max-height: 760px) {
   .home {
     justify-content: flex-start;
