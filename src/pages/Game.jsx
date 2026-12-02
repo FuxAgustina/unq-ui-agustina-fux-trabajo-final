@@ -10,6 +10,7 @@ function Game({ onBack, onSaveScore }) {
   const [word, setWord] = useState("");
   const [message, setMessage] = useState("");
   const [checking, setChecking] = useState(false);
+  const inputRef = useRef(null);
   const gameOverRef = useRef(false);
 
   const {
@@ -30,6 +31,12 @@ function Game({ onBack, onSaveScore }) {
   useEffect(() => {
     gameOverRef.current = gameOver;
   }, [gameOver]);
+
+  useEffect(() => {
+    if (!checking && !gameOver) {
+      inputRef.current?.focus();
+    }
+  }, [checking, gameOver]);
 
   function handleRestart() {
     clearWords();
@@ -110,11 +117,13 @@ function Game({ onBack, onSaveScore }) {
         <label htmlFor="word">Palabra</label>
 
         <input
+          ref={inputRef}
           id="word"
           type="text"
           value={word}
           onChange={(event) => setWord(event.target.value)}
           autoComplete="off"
+          autoFocus
           disabled={checking}
         />
 

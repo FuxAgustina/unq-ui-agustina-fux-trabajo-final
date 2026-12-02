@@ -13,6 +13,16 @@ function Home({ onStart, onLeaderboard }) {
         última letra de la palabra anterior.
       </p>
 
+      <section className="home__instructions" aria-labelledby="instructions-title">
+        <h2 id="instructions-title">Como se juega</h2>
+        <ol>
+          <li>Escriba una palabra valida para comenzar.</li>
+          <li>La siguiente debe empezar con la ultima letra de la anterior.</li>
+          <li>Cada palabra suma puntos segun su cantidad de letras.</li>
+          <li>Tienes 15 segundos para encontrar la proxima palabra.</li>
+        </ol>
+      </section>
+
       <button type="button" onClick={onStart}>
         Jugar
       </button>

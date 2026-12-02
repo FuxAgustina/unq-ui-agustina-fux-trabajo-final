@@ -12,7 +12,10 @@ function Leaderboard({ entries, onBack }) {
       ) : (
         <ol className="leaderboard__list">
           {entries.map((entry, index) => (
-            <li className="leaderboard__item" key={entry.id}>
+            <li
+              className="leaderboard__item"
+              key={entry.id ?? `${entry.name}-${entry.score}-${index}`}
+            >
               <span className="leaderboard__position">{index + 1}.</span>
               <span className="leaderboard__name">{entry.name}</span>
               <span className="leaderboard__words">{entry.wordsCount} palabras</span>
